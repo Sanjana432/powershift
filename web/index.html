@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PowerShift · Battery scheduling</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+  <a class="skip" href="#main">Skip to scheduling</a>
+  <header><div><a href="/">PowerShift</a><span>Energy planning</span></div></header>
+  <main id="main">
+    <h1>Battery schedule comparison</h1>
+    <p class="intro">Compare a fixed load against a simulated tariff. See when a battery charges, discharges, and returns to its starting level.</p>
+    <form class="panel controls" id="controls" aria-label="Schedule settings">
+      <label>Tariff<select id="tariff"><option value="peak">Peak pricing</option><option value="flat">Flat pricing</option></select></label>
+      <label>Capacity<select id="capacity"><option value="1200">1,200 Wh</option><option value="2400" selected>2,400 Wh</option><option value="3600">3,600 Wh</option></select></label>
+      <label>Efficiency per direction <span>%</span><input type="number" id="efficiency" min="60" max="100" value="90" required></label>
+      <button type="submit">Optimize schedule</button><p id="status" role="status" aria-live="polite">Preparing the sample…</p>
+    </form>
+    <section id="report" aria-label="Battery plan" hidden>
+      <div id="summary" class="summary"></div>
+      <section class="panel chart" aria-labelledby="chart-title"><div class="heading"><h2 id="chart-title">Stored energy over the day</h2><p id="chart-note"></p></div><canvas id="battery" width="970" height="285" role="img" aria-label="Planned stored energy by time"></canvas></section>
+      <section class="panel steps" aria-labelledby="steps-title"><div class="heading"><h2 id="steps-title">Interval schedule</h2><p>Positive grid charge buys energy. Battery delivery offsets the local load.</p></div><div class="scroll" tabindex="0" role="region" aria-label="Scrollable interval schedule"><table><thead><tr><th scope="col">Interval</th><th scope="col">Rate</th><th scope="col">Load</th><th scope="col">Grid charge</th><th scope="col">Battery delivery</th><th scope="col">Grid import</th><th scope="col">Final storage</th></tr></thead><tbody id="steps"></tbody></table></div></section>
+    </section>
+  </main>
+</body>
+</html>
