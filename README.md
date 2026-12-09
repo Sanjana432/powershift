@@ -40,3 +40,5 @@ Capacity, starting level, and per-interval charge and discharge limits use 100 W
 The dynamic program stores the lowest cost for each interval and possible storage level. It reconstructs the cheapest feasible schedule that ends at the starting level. Equal-cost paths prefer lower battery throughput. The engine multiplies imported Wh by cents per kWh to produce integer milli-cents. The dashboard shows up to five decimal places in dollars so the displayed savings reconcile with both totals.
 
 The sample uses a known day of fictional load and energy rates. The model omits export payments, degradation, forecast error and demand charges. Tests compare the optimizer with exhaustive enumeration on a small case and verify terminal storage, cost, capacity, and energy conservation.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
